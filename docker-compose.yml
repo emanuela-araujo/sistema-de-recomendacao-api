@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: recomendacao-musical-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Monta o CSV como volume para facilitar atualização do dataset sem rebuild
+      - ./base-de-dados-spotify.csv:/app/base-de-dados-spotify.csv:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+# Rede isolada para o serviço
+networks:
+  default:
+    name: recomendacao-network

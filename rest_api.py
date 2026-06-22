@@ -10,7 +10,7 @@ import numpy as np
 app = FastAPI(title="Sistema de Recomendação Musical")
 
 # Base de dados
-df = pd.read_csv('/Users/manu/Documents/Avaliacao1-DSIA/base-de-dados-spotify.csv', encoding='ISO-8859-1')
+df = pd.read_csv('base-de-dados-spotify.csv', encoding='ISO-8859-1')
 df.columns = [col.split('-')[0].strip() for col in df.columns]
 
 features = ['Beats.Per.Minute', 'Energy', 'Danceability', 'Loudness/dB', 
